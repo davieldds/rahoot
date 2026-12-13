@@ -124,6 +124,10 @@ Options:
 
 Create your quiz files in the `config/quizz/` directory. You can have multiple quiz files and select which one to use when starting a game.
 
+Set `"decayPointsOverTime": false` in a quiz to award one point for each
+correct answer submitted before the question deadline. Incorrect and missing
+answers earn zero. Omit the setting or set it to `true` for time-based scoring.
+
 Example quiz configuration (`config/quizz/example.json`):
 
 ```json

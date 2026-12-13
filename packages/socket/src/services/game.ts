@@ -243,6 +243,12 @@ class Game {
     const oldSocketId = player.id
     player.id = socket.id
     player.connected = true
+    const submittedAnswer = this.round.playersAnswers.find(
+      (answer) => answer.playerId === oldSocketId,
+    )
+    if (submittedAnswer) {
+      submittedAnswer.playerId = socket.id
+    }
 
     const status = this.playerStatus.get(oldSocketId) ||
       this.lastBroadcastStatus || {
@@ -377,6 +383,7 @@ class Game {
     })
 
     await this.startCooldown(question.time)
+    this.round.startTime = 0
 
     if (!this.started) {
       return
@@ -385,7 +392,7 @@ class Game {
     this.showResults(question)
   }
 
-  showResults(question: any) {
+  showResults(question: Quizz["questions"][number]) {
     const oldLeaderboard =
       this.leaderboard.length === 0
         ? this.players.map((p) => ({ ...p }))
@@ -460,10 +467,20 @@ class Game {
       return
     }
 
+    const accuracyOnly = this.quizz.decayPointsOverTime === false
+    if (
+      accuracyOnly &&
+      (!this.cooldown.active ||
+        !this.round.startTime ||
+        Date.now() >= this.round.startTime + question.time * 1000)
+    ) {
+      return
+    }
+
     this.round.playersAnswers.push({
       playerId: player.id,
       answerId,
-      points: timeToPoint(this.round.startTime, question.time),
+      points: accuracyOnly ? 1 : timeToPoint(this.round.startTime, question.time),
     })
 
     this.sendStatus(socket.id, STATUS.WAIT, {
