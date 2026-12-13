@@ -407,6 +407,10 @@ class Game {
       {},
     )
 
+    const penalizeIncorrectAnswers =
+      this.quizz.decayPointsOverTime === false &&
+      this.quizz.penalizeIncorrectAnswers === true
+
     const sortedPlayers = this.players
       .map((player) => {
         const playerAnswer = this.round.playersAnswers.find(
@@ -417,8 +421,12 @@ class Game {
           ? playerAnswer.answerId === question.solution
           : false
 
-        const points =
-          playerAnswer && isCorrect ? Math.round(playerAnswer.points) : 0
+        let points = 0
+        if (playerAnswer && isCorrect) {
+          points = Math.round(playerAnswer.points)
+        } else if (playerAnswer && penalizeIncorrectAnswers) {
+          points = -0.5
+        }
 
         player.points += points
 

@@ -8,7 +8,11 @@ type Props = {
 
 const AnimatedPoints = ({ from, to }: { from: number; to: number }) => {
   const spring = useSpring(from, { stiffness: 1000, damping: 30 })
-  const display = useTransform(spring, (value) => Math.round(value))
+  const precision = Number.isInteger(from) && Number.isInteger(to) ? 1 : 2
+  const display = useTransform(
+    spring,
+    (value) => Math.round(value * precision) / precision,
+  )
   const [displayValue, setDisplayValue] = useState(from)
 
   useEffect(() => {

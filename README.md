@@ -128,6 +128,10 @@ Set `"decayPointsOverTime": false` in a quiz to award one point for each
 correct answer submitted before the question deadline. Incorrect and missing
 answers earn zero. Omit the setting or set it to `true` for time-based scoring.
 
+With `"decayPointsOverTime": false`, set `"penalizeIncorrectAnswers": true` to
+deduct 0.5 points for a wrong answer. Correct answers still earn one point, and
+timeouts earn zero.
+
 Example quiz configuration (`config/quizz/example.json`):
 
 ```json
