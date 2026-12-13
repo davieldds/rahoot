@@ -1,5 +1,6 @@
 "use client"
 
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import { Player } from "@rahoot/common/types/game"
 import { ManagerStatusDataMap } from "@rahoot/common/types/game/status"
 import { useEvent, useSocket } from "@rahoot/web/contexts/socketProvider"
@@ -12,6 +13,7 @@ type Props = {
 }
 
 const Room = ({ data: { text, inviteCode } }: Props) => {
+  const messages = useMessages()
   const { gameId } = useManagerStore()
   const { socket, webUrl } = useSocket()
   const { players } = useManagerStore()
@@ -50,12 +52,12 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
       <div className="mb-10 flex flex-col-reverse items-center gap-3 md:flex-row md:items-stretch">
         <div className="flex flex-col gap-3 md:flex-row">
           <div className="game-pin-out flex flex-col justify-center rounded-md bg-white px-6 py-4">
-            <p className="text-2xl font-bold">Join the game at</p>
+            <p className="text-2xl font-bold">{messages.joinGameAt}</p>
             <p className="w-60 text-lg font-extrabold break-all">{webUrl}</p>
           </div>
 
           <div className="game-pin-in flex flex-col justify-center rounded-md bg-white px-6 py-4 text-center md:rounded-l-none md:text-left">
-            <p className="text-2xl font-bold">Game PIN:</p>
+            <p className="text-2xl font-bold">{messages.gamePin}</p>
             <p className="text-6xl font-extrabold">{inviteCode}</p>
           </div>
         </div>
@@ -74,7 +76,7 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
 
       <div className="mb-6 flex items-center justify-center rounded-full bg-black/40 px-6 py-3">
         <span className="text-2xl font-bold text-white drop-shadow-md">
-          Players Joined: {totalPlayers}
+          {messages.playersJoined(totalPlayers)}
         </span>
       </div>
 

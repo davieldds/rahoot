@@ -1,5 +1,6 @@
 "use client"
 
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import { Status } from "@rahoot/common/types/game/status"
 import background from "@rahoot/web/assets/background.webp"
 import Button from "@rahoot/web/components/Button"
@@ -19,6 +20,7 @@ type Props = PropsWithChildren & {
 }
 
 const GameWrapper = ({ children, statusName, onNext, manager }: Props) => {
+  const messages = useMessages()
   const { isConnected } = useSocket()
   const { player } = usePlayerStore()
   const { questionStates, setQuestionStates } = useQuestionStore()
@@ -47,21 +49,21 @@ const GameWrapper = ({ children, statusName, onNext, manager }: Props) => {
         <Image
           className="pointer-events-none h-full w-full object-cover opacity-60"
           src={background}
-          alt="background"
+          alt={messages.backgroundAlt}
         />
       </div>
 
       {!isConnected && !statusName ? (
         <div className="flex h-full w-full flex-1 flex-col items-center justify-center">
           <Loader />
-          <h1 className="text-4xl font-bold text-white">Connecting...</h1>
+          <h1 className="text-4xl font-bold text-white">{messages.connecting}</h1>
         </div>
       ) : (
         <>
           <div className="flex w-full justify-between p-4">
             {questionStates && (
               <div className="shadow-inset flex items-center rounded-md bg-white p-2 px-4 text-lg font-bold text-black">
-                {`${questionStates.current} / ${questionStates.total}`}
+                {messages.questionProgress(questionStates.current, questionStates.total)}
               </div>
             )}
 
@@ -72,7 +74,7 @@ const GameWrapper = ({ children, statusName, onNext, manager }: Props) => {
                 })}
                 onClick={handleNext}
               >
-                {next}
+                {messages[next]}
               </Button>
             )}
           </div>

@@ -161,6 +161,18 @@ Quiz Options:
   - `cooldown`: Time in seconds before showing the question
   - `time`: Time in seconds allowed to answer
 
+### Interface language
+
+Set `RAHOOT_LOCALE=cs` in the container environment to use Czech across the
+player and manager screens and Socket.IO messages. The default is `en`.
+Unknown locales and missing translations fall back to English. Restart the
+container after changing the setting. If the web and socket services run
+separately, set the same value for both.
+
+Quiz authors provide the subject, questions, and choices in the desired
+language in their quiz JSON. To add an interface language, register its catalog
+in [the shared locale registry](packages/common/src/i18n/index.ts).
+
 ## 🎮 How to Play
 
 1. Access the manager interface at http://localhost:3000/manager

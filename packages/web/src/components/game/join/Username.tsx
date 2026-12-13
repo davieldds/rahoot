@@ -1,5 +1,6 @@
 "use client"
 
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import { STATUS } from "@rahoot/common/types/game/status"
 import Button from "@rahoot/web/components/Button"
 import Form from "@rahoot/web/components/Form"
@@ -11,6 +12,7 @@ import { useRouter } from "next/navigation"
 import { KeyboardEvent, useState } from "react"
 
 const Username = () => {
+  const messages = useMessages()
   const { socket } = useSocket()
   const { gameId, login, setStatus } = usePlayerStore()
   const router = useRouter()
@@ -31,7 +33,7 @@ const Username = () => {
   }
 
   useEvent("game:successJoin", (gameId) => {
-    setStatus(STATUS.WAIT, { text: "Waiting for the players" })
+    setStatus(STATUS.WAIT, { text: messages.waitingForPlayers })
     login(username)
 
     router.replace(`/game/${gameId}`)
@@ -42,9 +44,9 @@ const Username = () => {
       <Input
         onChange={(e) => setUsername(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Username here"
+        placeholder={messages.usernamePlaceholder}
       />
-      <Button onClick={handleLogin}>Submit</Button>
+      <Button onClick={handleLogin}>{messages.submit}</Button>
     </Form>
   )
 }

@@ -1,3 +1,4 @@
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import Button from "@rahoot/web/components/Button"
 import Form from "@rahoot/web/components/Form"
 import Input from "@rahoot/web/components/Input"
@@ -7,6 +8,7 @@ import { useSearchParams } from "next/navigation"
 import { KeyboardEvent, useEffect, useRef, useState } from "react"
 
 const Room = () => {
+  const messages = useMessages()
   const { socket, isConnected } = useSocket()
   const { join } = usePlayerStore()
   const [invitation, setInvitation] = useState("")
@@ -43,9 +45,9 @@ const Room = () => {
       <Input
         onChange={(e) => setInvitation(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="PIN Code here"
+        placeholder={messages.pinPlaceholder}
       />
-      <Button onClick={handleJoin}>Submit</Button>
+      <Button onClick={handleJoin}>{messages.submit}</Button>
     </Form>
   )
 }

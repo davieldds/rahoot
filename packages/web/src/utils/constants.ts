@@ -24,17 +24,6 @@ export const ANSWERS_COLORS = [
 
 export const ANSWERS_ICONS = [Triangle, Rhombus, Circle, Square]
 
-export const GAME_STATES = {
-  status: {
-    name: STATUS.WAIT,
-    data: { text: "Waiting for the players" },
-  },
-  question: {
-    current: 1,
-    total: null,
-  },
-}
-
 export const GAME_STATE_COMPONENTS = {
   [STATUS.SELECT_ANSWER]: Answers,
   [STATUS.SHOW_QUESTION]: Question,
@@ -63,14 +52,14 @@ export const SFX_PODIUM_FIRST = "/sounds/first.mp3"
 export const SFX_SNEAR_ROOL = "/sounds/snearRoll.mp3"
 
 export const MANAGER_SKIP_BTN = {
-  [STATUS.SHOW_ROOM]: "Start Game",
+  [STATUS.SHOW_ROOM]: "start",
   [STATUS.SHOW_START]: null,
   [STATUS.SHOW_PREPARED]: null,
   [STATUS.SHOW_QUESTION]: null,
-  [STATUS.SELECT_ANSWER]: "Skip",
+  [STATUS.SELECT_ANSWER]: "skip",
   [STATUS.SHOW_RESULT]: null,
-  [STATUS.SHOW_RESPONSES]: "Next",
-  [STATUS.SHOW_LEADERBOARD]: "Next",
+  [STATUS.SHOW_RESPONSES]: "next",
+  [STATUS.SHOW_LEADERBOARD]: "next",
   [STATUS.FINISHED]: null,
   [STATUS.WAIT]: null,
-}
+} as const

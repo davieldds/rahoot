@@ -1,5 +1,5 @@
 import { Server } from "@rahoot/common/types/game/socket"
-import { inviteCodeValidator } from "@rahoot/common/validators/auth"
+import { messages, inviteCodeValidator } from "@rahoot/socket/messages"
 import env from "@rahoot/socket/env"
 import Config from "@rahoot/socket/services/config"
 import Game from "@rahoot/socket/services/game"
@@ -34,7 +34,7 @@ io.on("connection", (socket) => {
       return
     }
 
-    socket.emit("game:reset", "Game not found")
+    socket.emit("game:reset", messages.gameNotFound)
   })
 
   socket.on("manager:reconnect", ({ gameId }) => {
@@ -46,7 +46,7 @@ io.on("connection", (socket) => {
       return
     }
 
-    socket.emit("game:reset", "Game expired")
+    socket.emit("game:reset", messages.gameExpired)
   })
 
   socket.on("manager:auth", (password) => {
@@ -54,7 +54,7 @@ io.on("connection", (socket) => {
       const config = Config.game()
 
       if (password !== config.managerPassword) {
-        socket.emit("manager:errorMessage", "Invalid password")
+        socket.emit("manager:errorMessage", messages.badPassword)
 
         return
       }
@@ -62,7 +62,7 @@ io.on("connection", (socket) => {
       socket.emit("manager:quizzList", Config.quizz())
     } catch (error) {
       console.error("Failed to read game config:", error)
-      socket.emit("manager:errorMessage", "Failed to read game config")
+      socket.emit("manager:errorMessage", messages.configReadFailed)
     }
   })
 
@@ -71,7 +71,7 @@ io.on("connection", (socket) => {
     const quizz = quizzList.find((q) => q.id === quizzId)
 
     if (!quizz) {
-      socket.emit("game:errorMessage", "Quizz not found")
+      socket.emit("game:errorMessage", messages.quizNotFound)
 
       return
     }
@@ -92,7 +92,7 @@ io.on("connection", (socket) => {
     const game = registry.getGameByInviteCode(inviteCode)
 
     if (!game) {
-      socket.emit("game:errorMessage", "Game not found")
+      socket.emit("game:errorMessage", messages.gameNotFound)
 
       return
     }
@@ -142,7 +142,7 @@ io.on("connection", (socket) => {
       if (!managerGame.started) {
         console.log("Reset game (manager disconnected)")
         managerGame.abortCooldown()
-        io.to(managerGame.gameId).emit("game:reset", "Manager disconnected")
+        io.to(managerGame.gameId).emit("game:reset", messages.managerDisconnected)
         registry.removeGame(managerGame.gameId)
 
         return

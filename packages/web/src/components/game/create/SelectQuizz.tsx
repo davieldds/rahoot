@@ -1,3 +1,4 @@
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import { QuizzWithId } from "@rahoot/common/types/game"
 import Button from "@rahoot/web/components/Button"
 import clsx from "clsx"
@@ -10,6 +11,7 @@ type Props = {
 }
 
 const SelectQuizz = ({ quizzList, onSelect }: Props) => {
+  const messages = useMessages()
   const [selected, setSelected] = useState<string | null>(null)
 
   const handleSelect = (id: string) => () => {
@@ -22,7 +24,7 @@ const SelectQuizz = ({ quizzList, onSelect }: Props) => {
 
   const handleSubmit = () => {
     if (!selected) {
-      toast.error("Please select a quizz")
+      toast.error(messages.selectQuizRequired)
 
       return
     }
@@ -33,7 +35,7 @@ const SelectQuizz = ({ quizzList, onSelect }: Props) => {
   return (
     <div className="z-10 flex w-full max-w-md flex-col gap-4 rounded-md bg-white p-4 shadow-sm">
       <div className="flex flex-col items-center justify-center">
-        <h1 className="mb-2 text-2xl font-bold">Select a quizz</h1>
+        <h1 className="mb-2 text-2xl font-bold">{messages.selectQuiz}</h1>
         <div className="w-full space-y-2">
           {quizzList.map((quizz) => (
             <button
@@ -56,7 +58,7 @@ const SelectQuizz = ({ quizzList, onSelect }: Props) => {
           ))}
         </div>
       </div>
-      <Button onClick={handleSubmit}>Submit</Button>
+      <Button onClick={handleSubmit}>{messages.submit}</Button>
     </div>
   )
 }

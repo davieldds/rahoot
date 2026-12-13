@@ -11,3 +11,4 @@ services:
     environment:
       - WEB_ORIGIN=http://localhost:3000
       - SOCKET_URL=http://localhost:3001
+      - RAHOOT_LOCALE=${RAHOOT_LOCALE:-en}

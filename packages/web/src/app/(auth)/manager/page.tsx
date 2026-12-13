@@ -1,5 +1,6 @@
 "use client"
 
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import { QuizzWithId } from "@rahoot/common/types/game"
 import { STATUS } from "@rahoot/common/types/game/status"
 import ManagerPassword from "@rahoot/web/components/game/create/ManagerPassword"
@@ -10,6 +11,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 const Manager = () => {
+  const messages = useMessages()
   const { setGameId, setStatus } = useManagerStore()
   const router = useRouter()
   const { socket } = useSocket()
@@ -24,7 +26,7 @@ const Manager = () => {
 
   useEvent("manager:gameCreated", ({ gameId, inviteCode }) => {
     setGameId(gameId)
-    setStatus(STATUS.SHOW_ROOM, { text: "Waiting for the players", inviteCode })
+    setStatus(STATUS.SHOW_ROOM, { text: messages.waitingForPlayers, inviteCode })
     router.push(`/game/manager/${gameId}`)
   })
 

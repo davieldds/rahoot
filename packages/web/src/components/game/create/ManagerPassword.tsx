@@ -1,3 +1,4 @@
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import Button from "@rahoot/web/components/Button"
 import Form from "@rahoot/web/components/Form"
 import Input from "@rahoot/web/components/Input"
@@ -10,6 +11,7 @@ type Props = {
 }
 
 const ManagerPassword = ({ onSubmit }: Props) => {
+  const messages = useMessages()
   const [password, setPassword] = useState("")
 
   const handleSubmit = () => {
@@ -32,9 +34,9 @@ const ManagerPassword = ({ onSubmit }: Props) => {
         type="password"
         onChange={(e) => setPassword(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Manager password"
+        placeholder={messages.managerPasswordPlaceholder}
       />
-      <Button onClick={handleSubmit}>Submit</Button>
+      <Button onClick={handleSubmit}>{messages.submit}</Button>
     </Form>
   )
 }

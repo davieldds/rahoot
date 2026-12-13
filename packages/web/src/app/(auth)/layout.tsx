@@ -1,5 +1,6 @@
 "use client"
 
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import logo from "@rahoot/web/assets/logo.svg"
 import Loader from "@rahoot/web/components/Loader"
 import { useSocket } from "@rahoot/web/contexts/socketProvider"
@@ -7,6 +8,7 @@ import Image from "next/image"
 import { PropsWithChildren, useEffect } from "react"
 
 const AuthLayout = ({ children }: PropsWithChildren) => {
+  const messages = useMessages()
   const { isConnected, connect } = useSocket()
   useEffect(() => {
     if (!isConnected) {
@@ -22,10 +24,10 @@ const AuthLayout = ({ children }: PropsWithChildren) => {
           <div className="bg-primary/15 absolute -right-[15vmin] -bottom-[15vmin] min-h-[75vmin] min-w-[75vmin] rotate-45"></div>
         </div>
 
-        <Image src={logo} className="mb-6 h-32" alt="logo" />
+        <Image src={logo} className="mb-6 h-32" alt={messages.logoAlt} />
         <Loader className="h-23" />
         <h2 className="mt-2 text-center text-2xl font-bold text-white drop-shadow-lg md:text-3xl">
-          Loading...
+          {messages.loading}
         </h2>
       </section>
     )
@@ -38,7 +40,7 @@ const AuthLayout = ({ children }: PropsWithChildren) => {
         <div className="bg-primary/15 absolute -right-[15vmin] -bottom-[15vmin] min-h-[75vmin] min-w-[75vmin] rotate-45"></div>
       </div>
 
-      <Image src={logo} className="mb-6 h-32" alt="logo" />
+      <Image src={logo} className="mb-6 h-32" alt={messages.logoAlt} />
       {children}
     </section>
   )

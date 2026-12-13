@@ -1,5 +1,6 @@
 "use client"
 
+import { useMessages } from "@rahoot/web/contexts/localeProvider"
 import { CommonStatusDataMap } from "@rahoot/common/types/game/status"
 import AnswerButton from "@rahoot/web/components/AnswerButton"
 import { useEvent, useSocket } from "@rahoot/web/contexts/socketProvider"
@@ -22,6 +23,7 @@ type Props = {
 const Answers = ({
   data: { question, answers, image, audio, video, time, totalPlayer },
 }: Props) => {
+  const messages = useMessages()
   const { gameId }: { gameId?: string } = useParams()
   const { socket } = useSocket()
   const { player } = usePlayerStore()
@@ -112,11 +114,11 @@ const Answers = ({
       <div>
         <div className="mx-auto mb-4 flex w-full max-w-7xl justify-between gap-1 px-2 text-lg font-bold text-white md:text-xl">
           <div className="flex flex-col items-center rounded-full bg-black/40 px-4 text-lg font-bold">
-            <span className="translate-y-1 text-sm">Time</span>
+            <span className="translate-y-1 text-sm">{messages.time}</span>
             <span>{cooldown}</span>
           </div>
           <div className="flex flex-col items-center rounded-full bg-black/40 px-4 text-lg font-bold">
-            <span className="translate-y-1 text-sm">Answers</span>
+            <span className="translate-y-1 text-sm">{messages.answers}</span>
             <span>
               {totalAnswer}/{totalPlayer}
             </span>

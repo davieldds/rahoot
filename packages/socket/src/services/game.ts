@@ -1,7 +1,7 @@
 import { Answer, Player, Quizz } from "@rahoot/common/types/game"
 import { Server, Socket } from "@rahoot/common/types/game/socket"
 import { Status, STATUS, StatusDataMap } from "@rahoot/common/types/game/status"
-import { usernameValidator } from "@rahoot/common/validators/auth"
+import { messages, usernameValidator } from "@rahoot/socket/messages"
 import Registry from "@rahoot/socket/services/registry"
 import { createInviteCode, timeToPoint } from "@rahoot/socket/utils/game"
 import sleep from "@rahoot/socket/utils/sleep"
@@ -127,7 +127,7 @@ class Game {
     )
 
     if (isAlreadyConnected) {
-      socket.emit("game:errorMessage", "Player already connected")
+      socket.emit("game:errorMessage", messages.playerAlreadyConnected)
 
       return
     }
@@ -175,7 +175,7 @@ class Game {
     this.io.in(playerId).socketsLeave(this.gameId)
     this.io
       .to(player.id)
-      .emit("game:reset", "You have been kicked by the manager")
+      .emit("game:reset", messages.playerKicked)
     this.io.to(this.manager.id).emit("manager:playerKicked", player.id)
 
     this.io.to(this.gameId).emit("game:totalPlayers", this.players.length)
@@ -194,7 +194,7 @@ class Game {
 
   private reconnectManager(socket: Socket) {
     if (this.manager.connected) {
-      socket.emit("game:reset", "Manager already connected")
+      socket.emit("game:reset", messages.managerAlreadyConnected)
 
       return
     }
@@ -206,7 +206,7 @@ class Game {
     const status = this.managerStatus ||
       this.lastBroadcastStatus || {
         name: STATUS.WAIT,
-        data: { text: "Waiting for players" },
+        data: { text: messages.waitingForPlayers },
       }
 
     socket.emit("manager:successReconnect", {
@@ -233,7 +233,7 @@ class Game {
     }
 
     if (player.connected) {
-      socket.emit("game:reset", "Player already connected")
+      socket.emit("game:reset", messages.playerAlreadyConnected)
 
       return
     }
@@ -253,7 +253,7 @@ class Game {
     const status = this.playerStatus.get(oldSocketId) ||
       this.lastBroadcastStatus || {
         name: STATUS.WAIT,
-        data: { text: "Waiting for players" },
+        data: { text: messages.waitingForPlayers },
       }
 
     if (this.playerStatus.has(oldSocketId)) {
@@ -442,7 +442,7 @@ class Game {
 
       this.sendStatus(player.id, STATUS.SHOW_RESULT, {
         correct: player.lastCorrect,
-        message: player.lastCorrect ? "Nice!" : "Too bad",
+        message: player.lastCorrect ? messages.correctAnswer : messages.incorrectAnswer,
         points: player.lastPoints,
         myPoints: player.points,
         rank,
@@ -492,7 +492,7 @@ class Game {
     })
 
     this.sendStatus(socket.id, STATUS.WAIT, {
-      text: "Waiting for the players to answer",
+      text: messages.waitingForAnswers,
     })
 
     socket
